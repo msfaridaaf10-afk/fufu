@@ -53,7 +53,7 @@ function ResultsAnim() {
 }
 
 const STREAMS = [
-  { t: 'Scrap margin to formal smelters', d: 'Poisoned pots are sold by weight to formal smelters, which turn them into industrial products such as car parts.', A: ScrapAnim, span: 'md:col-span-7', dark: true },
+  { t: 'Recovered metal to smelters and companies', d: 'Poisoned pots are sold by weight to formal smelters and to companies that use recycled metal in industrial products such as car parts. For them it is traceable, recycled metal with a sustainability story they can market.', A: ScrapAnim, span: 'md:col-span-7', dark: true },
   { t: 'Clean ingot sales', d: 'Food-grade aluminium ingot, sold to local pot makers.', A: IngotAnim, span: 'md:col-span-5', dark: false },
   { t: 'Bulk certified pots for institutions', d: 'Schools, clinics and canteens replace whole kitchens at once.', A: PotsAnim, span: 'md:col-span-5', dark: false },
   { t: 'Results-based funder payments', d: 'Funders pay per kg of lead-contaminated metal removed, verified by XRF and logged in the RECAST registry.', A: ResultsAnim, span: 'md:col-span-7', dark: true },

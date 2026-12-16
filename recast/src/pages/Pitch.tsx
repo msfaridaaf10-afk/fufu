@@ -72,7 +72,7 @@ const per1000 = { kg: 1000 * A.kgPerPot, rev: 1000 * A.marginPerPot + 1000 * A.k
 const SLIDES: Slide[] = [
   {
     start: 0, end: 30, section: 'The Problem and Customer', badges: [1, 2], render: () => (
-      <div className="grid h-full items-center gap-10 lg:grid-cols-12">
+      <div className="grid w-full items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Stagger><p className="eyebrow text-lead">The problem</p></Stagger>
           <Stagger i={1}><Big className="mt-4">The most dangerous thing in millions of kitchens looks completely normal.</Big></Stagger>
@@ -81,18 +81,18 @@ const SLIDES: Slide[] = [
         <div className="lg:col-span-5">
           <Stagger i={2}><p className="display text-[clamp(6rem,16vw,14rem)] leading-none text-lead" style={{ textShadow: '0 0 80px rgba(255,46,136,.4)' }}>77%</p></Stagger>
           <Stagger i={3}><p className="text-[clamp(1rem,1.5vw,1.3rem)]">of household pots tested in Ghana could leach dangerous lead.{src([4])}</p></Stagger>
-          <Stagger i={4}><p className="mt-6 eyebrow text-aluminium">Customers</p><p className="mt-2 text-[clamp(1rem,1.4vw,1.2rem)]">Families and school kitchens in Kumasi. Local pot makers. Results-based funders.</p></Stagger>
+          <Stagger i={4}><p className="mt-6 eyebrow text-aluminium">Customers</p><p className="mt-2 text-[clamp(1rem,1.4vw,1.2rem)]">Families and school kitchens in Kumasi. Local pot makers. Companies that buy the recovered metal. Results-based funders.</p></Stagger>
         </div>
       </div>
     ),
   },
   {
     start: 30, end: 60, section: 'Solution and Innovation', badges: [3, 4], render: () => (
-      <div className="grid h-full items-center gap-10 lg:grid-cols-12">
+      <div className="grid w-full items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Stagger><p className="eyebrow text-molten">The solution</p></Stagger>
           <Stagger i={1}><Big className="mt-4">A metal exchange. Pot for pot.</Big></Stagger>
-          <Stagger i={2}><p className="mt-6 text-[clamp(1rem,1.5vw,1.3rem)] text-aluminium">Free test. Poisoned pot as part-payment for a certified one. Toxic metal to formal smelters. Clean ingot back to local makers.</p></Stagger>
+          <Stagger i={2}><p className="mt-6 text-[clamp(1rem,1.5vw,1.3rem)] text-aluminium">Free test. The poisoned pot is part-payment for a certified one. Its metal goes to formal smelters and becomes car parts, never food. Clean ingot goes back to local makers.</p></Stagger>
           <Stagger i={3}><p className="mt-6 rounded-2xl border border-molten/40 bg-molten/10 p-4 text-[clamp(.95rem,1.3vw,1.15rem)]"><b>Innovation:</b> pot swaps have been tried by agencies and NGOs.{src([17])} RECAST is built to be the first <b>self-sustaining</b> business model for them.</p></Stagger>
         </div>
         <ol className="lg:col-span-7 grid gap-2.5">
@@ -108,7 +108,7 @@ const SLIDES: Slide[] = [
   },
   {
     start: 60, end: 90, section: 'Market and Marketing', badges: [2, 4], render: () => (
-      <div className="flex h-full flex-col justify-center">
+      <div className="flex w-full flex-col">
         <Stagger><p className="eyebrow text-molten">Market & marketing</p></Stagger>
         <Stagger i={1}><Big className="mt-4">The only option that is safe, affordable and lasts.</Big></Stagger>
         <div className="mt-8 grid gap-3 md:grid-cols-4">
@@ -125,19 +125,19 @@ const SLIDES: Slide[] = [
             </motion.div>
           ))}
         </div>
-        <Stagger i={6}><p className="mt-6 text-[clamp(.95rem,1.3vw,1.15rem)] text-aluminium">Marketing: free swab tests at market stalls and schools. The test itself is the advert: people see the lead.</p></Stagger>
+        <Stagger i={6}><p className="mt-6 text-[clamp(.95rem,1.3vw,1.15rem)] text-aluminium">Marketing to families: free swab tests at market stalls and schools. The test is the advert: people see the lead. Marketing to companies: buying our recovered metal is a sustainability story they can put in their own ads and reports.</p></Stagger>
       </div>
     ),
   },
   {
     start: 90, end: 120, section: 'Operations, People and Technology', badges: [5], render: () => (
-      <div className="flex h-full flex-col justify-center">
+      <div className="flex w-full flex-col">
         <Stagger><p className="eyebrow text-molten">Operations · people · technology</p></Stagger>
         <Stagger i={1}><Big className="mt-4">Start in Suame Magazine. Track every kilo.</Big></Stagger>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
             { h: 'Operations', b: 'Exchange stalls in Kumasi’s Suame Magazine, an artisan district with an estimated 200,000 workers.', c: [11] },
-            { h: 'People', b: 'Local stall staff and testers. 3 partner pot-maker workshops. 50 school kitchens in the pilot.', c: [] },
+            { h: 'People', b: 'Local stall staff and testers. Pilot targets: 3 partner pot-maker workshops and 50 school kitchens.', c: [] },
             { h: 'Technology', b: 'Instant swabs + handheld XRF. The RECAST app and registry: QR pot codes, test results, kg removed, smelter chain of custody.', c: [] },
           ].map((x, i) => (
             <motion.div key={x.h} className="rounded-[20px] border border-steel bg-graphite p-6" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.15, duration: 0.7, ease: EASE }}>
@@ -151,16 +151,17 @@ const SLIDES: Slide[] = [
   },
   {
     start: 120, end: 155, section: 'Financial Model', badges: [6], render: () => (
-      <div className="grid h-full items-center gap-10 lg:grid-cols-12">
+      <div className="grid w-full items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Stagger><p className="eyebrow text-molten">Financial model</p></Stagger>
           <Stagger i={1}><Big className="mt-4">Removing lead pays for itself.</Big></Stagger>
           <ul className="mt-6 space-y-2.5 text-[clamp(.95rem,1.35vw,1.2rem)]">
-            {['Scrap margin to formal smelters', 'Clean ingot sales to pot makers', 'Bulk certified pots for institutions', 'Results-based funder payments per verified kg'].map((t, i) => (
+            {['Recovered metal sold to formal smelters and companies', 'Clean ingot sales to pot makers', 'Bulk certified pots for institutions', 'Results-based funder payments per verified kg'].map((t, i) => (
               <motion.li key={t} className="flex gap-3" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 + i * 0.12 }}><span className="mono text-molten">0{i + 1}</span>{t}</motion.li>
             ))}
           </ul>
-          <Stagger i={6}><p className="mt-6 text-[clamp(.9rem,1.2vw,1.05rem)] text-aluminium">Costs: test kits & XRF, stall staff, clean ingot, transport, certification. Funding pool: an initial US$150M for lead mitigation through 2030.{src([9])}</p></Stagger>
+          <Stagger i={5}><p className="mt-6 rounded-2xl border border-certified/40 bg-certified/10 p-4 text-[clamp(.9rem,1.25vw,1.1rem)]"><b>Why companies buy:</b> traceable, recycled metal helps them meet sustainability goals, and “we help take lead out of kitchens” is a story they can market.</p></Stagger>
+          <Stagger i={6}><p className="mt-4 text-[clamp(.9rem,1.2vw,1.05rem)] text-aluminium">Costs: test kits & XRF, stall staff, clean ingot, transport, certification. Funding pool: an initial US$150M for lead mitigation through 2030.{src([9])}</p></Stagger>
         </div>
         <div className="lg:col-span-6"><Stagger i={2}>
           <div className="rounded-[24px] border border-steel bg-graphite p-8">
@@ -178,8 +179,8 @@ const SLIDES: Slide[] = [
     ),
   },
   {
-    start: 155, end: 164, section: 'Impact', badges: [7], render: () => (
-      <div className="grid h-full items-center gap-8 lg:grid-cols-12">
+    start: 155, end: 161, section: 'Impact', badges: [7], render: () => (
+      <div className="grid w-full items-center gap-8 lg:grid-cols-12">
         <div className="lg:col-span-6 order-2 lg:order-1">
           <Stagger><p className="eyebrow text-certified">Impact</p></Stagger>
           <Stagger i={1}><Big className="mt-4">Ghana is the proof. <span className="text-molten-grad">The world is the mission.</span></Big></Stagger>
@@ -190,8 +191,8 @@ const SLIDES: Slide[] = [
     ),
   },
   {
-    start: 164, end: 170, section: 'Impact · Risks', badges: [8], render: () => (
-      <div className="flex h-full flex-col justify-center">
+    start: 161, end: 170, section: 'Risks & Next Steps', badges: [8], render: () => (
+      <div className="flex w-full flex-col">
         <Stagger><p className="eyebrow text-molten">Risks & next steps</p></Stagger>
         <div className="mt-6 grid gap-3 md:grid-cols-2">
           {[
@@ -206,6 +207,8 @@ const SLIDES: Slide[] = [
             </motion.div>
           ))}
         </div>
+        <Stagger i={5}><p className="mt-6 eyebrow text-certified">Next steps</p>
+          <p className="mt-2 text-[clamp(1rem,1.4vw,1.2rem)]">Validate costs with Suame pot makers · test pots with one Kumasi school · sign the first company buyer for recovered metal.</p></Stagger>
       </div>
     ),
   },
@@ -226,8 +229,10 @@ export default function Pitch() {
     if (!running) { last.current = null; return; }
     let raf = 0;
     const tick = (t: number) => {
-      if (last.current != null) setElapsed(e => Math.min(TOTAL, e + (t - last.current!) / 1000));
-      last.current = t; raf = requestAnimationFrame(tick);
+      const dt = last.current == null ? 0 : (t - last.current) / 1000;
+      last.current = t;
+      if (dt > 0) setElapsed(e => Math.min(TOTAL, e + dt));
+      raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -298,9 +303,9 @@ export default function Pitch() {
           ) : (
             <motion.div key={idx} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
               {idx === SLIDES.length - 1 ? slide.render(elapsed - slide.start) : (
-                <div className="absolute inset-0 px-6 pb-24 pt-20 md:px-16">
-                  <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60vh] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-molten/[.06] blur-[120px]" />
-                  <div className="relative mx-auto h-full max-w-[1440px]">{slide.render(elapsed - slide.start)}</div>
+                <div className="absolute inset-0 overflow-y-auto overscroll-contain px-6 pb-28 pt-32 md:px-16 md:pb-24 md:pt-20">
+                  <div className="pointer-events-none fixed left-1/2 top-1/2 h-[60vh] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-molten/[.06] blur-[120px]" />
+                  <div className="relative mx-auto flex min-h-full max-w-[1440px] flex-col justify-center">{slide.render(elapsed - slide.start)}</div>
                 </div>
               )}
             </motion.div>
@@ -309,14 +314,14 @@ export default function Pitch() {
 
         {started && !ended && (
           <>
-            <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 px-6 py-5 md:px-10">
+            <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 bg-gradient-to-b from-obsidian via-obsidian/95 to-transparent px-6 pb-8 pt-5 md:bg-none md:pb-5 md:px-10">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="mono text-xs text-aluminium">{fmt(slide.start)}–{fmt(slide.end)} · {slide.section}</span>
                 {slide.badges.map(b => <span key={b} className="rounded-full border border-molten/50 bg-molten/10 px-2.5 py-1 mono text-[11px] text-molten">Canvas {b} · {CANVAS[b]}</span>)}
               </div>
               <Link to="/" className="grid size-10 place-items-center rounded-full border border-steel text-aluminium hover:text-bone" aria-label="Exit presentation"><X size={18} /></Link>
             </div>
-            <div className="absolute inset-x-0 bottom-0 z-10 px-6 pb-5 md:px-10">
+            <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-obsidian via-obsidian/95 to-transparent px-6 pb-5 pt-8 md:bg-none md:pt-0 md:px-10">
               <div className="flex items-center gap-4">
                 <button onClick={() => go(-1)} className="grid size-10 place-items-center rounded-full border border-steel hover:border-molten" aria-label="Previous slide"><ChevronLeft size={18} /></button>
                 <button onClick={() => setRunning(r => !r)} className="grid size-10 place-items-center rounded-full border border-steel hover:border-molten" aria-label={running ? 'Pause' : 'Resume'}>{running ? <Pause size={16} /> : <Play size={16} />}</button>
