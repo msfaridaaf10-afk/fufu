@@ -2,7 +2,7 @@ import { Briefcase, Recycle, Scale, Globe2 } from 'lucide-react';
 import { Page } from '../components/Layout';
 import { usePageWorld } from '../components/World';
 import { VISION } from '../components/Footer';
-import { Button, Eyebrow, FadeIn, Label, RevealLines } from '../components/ui';
+import { Button, Eyebrow, FadeIn, RevealLines } from '../components/ui';
 import { Logo } from '../components/Logo';
 
 export const ONE_SENTENCE = 'We help families and school kitchens in low- and middle-income countries, starting in Ghana, solve hidden lead poisoning from scrap-metal cooking pots by offering a pot-for-pot exchange and clean metal for local pot makers, creating healthier children, safer jobs and a closed metal loop.';
@@ -49,7 +49,6 @@ export default function About() {
               <p>We are a team of business students. We started by asking a simple question: what is the most ordinary thing that could be doing the most harm?</p>
               <p className="text-aluminium">The answer surprised us. Not a factory or a river. A cooking pot. Research showed that pots cast from scrap can leach lead into every meal, and that nobody can tell by looking.</p>
               <p className="text-aluminium">Warnings alone don’t change what families can afford. So we designed a business: test for free, trade the poisoned pot in, sell clean metal back to the makers. A loop that pays for itself.</p>
-              <Label className="mt-2">Team story · to be completed by the team</Label>
             </div>
           </div>
         </section>
