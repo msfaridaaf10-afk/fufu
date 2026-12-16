@@ -31,3 +31,5 @@ To change the wording, edit the `FRAGS` list near the top of `game.js`. The clos
 ## Also in this repository
 
 **[Rewrite Tomorrow](rewrite-tomorrow/)**: a sleep-protecting study planner and wind-down companion for the *Stolen: Tomorrow* sleep project. See `rewrite-tomorrow/README.md`.
+
+**[RECAST](recast/)**: a multi-page website for RECAST, a pot-for-pot exchange that takes lead out of cooking pots (BBA Future Leaders Challenge 2026–2027). See `recast/README.md`.
