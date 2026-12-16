@@ -7,7 +7,15 @@ import { Logo } from '../components/Logo';
 
 export const ONE_SENTENCE = 'We help families and school kitchens in low- and middle-income countries, starting in Ghana, solve hidden lead poisoning from scrap-metal cooking pots by offering a pot-for-pot exchange and clean metal for local pot makers, creating healthier children, safer jobs and a closed metal loop.';
 
-const TEAM = Array.from({ length: 4 });
+const TEAM = [
+  { name: 'Farida Ibrahim', role: 'CEO & Founder' },
+  { name: 'Adham Youssef', role: 'Head of Finance & Accounting' },
+  { name: 'Akram Attia', role: 'Operations' },
+  { name: 'Dirar Al Tamimi', role: 'Sales & IT' },
+  { name: 'Mohammad Ebead', role: 'HR' },
+  { name: 'Lara', role: 'Marketing' },
+];
+const initials = (n: string) => n.split(' ').filter(w => /^[A-Z]/.test(w)).map(w => w[0]).slice(0, 2).join('');
 
 export default function About() {
   usePageWorld('light');
@@ -49,11 +57,14 @@ export default function About() {
         <section className="section-sm" aria-labelledby="team-h">
           <div className="wrap">
             <h2 id="team-h" className="display t-h1">The team</h2>
-            <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {TEAM.map((_, i) => (
-                <FadeIn as="li" key={i} delay={i * 0.06} className="bento surface-light overflow-hidden">
-                  <div className="brushed grid aspect-[4/5] place-items-center text-bone/70"><Logo size={30} /></div>
-                  <div className="p-6"><p className="text-xl font-semibold">[Name]</p><p className="muted">[Role]</p></div>
+            <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {TEAM.map((m, i) => (
+                <FadeIn as="li" key={m.name} delay={i * 0.06} className="bento surface-light card-lift overflow-hidden">
+                  <div className="brushed relative grid aspect-[16/10] place-items-center text-bone" aria-hidden>
+                    <span className="display text-[clamp(3.5rem,7vw,5.5rem)] leading-none">{initials(m.name)}</span>
+                    <span className="absolute left-5 top-5 text-bone/60"><Logo size={16} /></span>
+                  </div>
+                  <div className="p-6"><p className="text-xl font-semibold">{m.name}</p><p className="muted">{m.role}</p></div>
                 </FadeIn>
               ))}
             </ul>
