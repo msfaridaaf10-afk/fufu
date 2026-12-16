@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "build:artifact": "tsc -b && VITE_ARTIFACT=1 vite build --base ./ --outDir dist-artifact",
     "gen:map": "node scripts/gen-dotmap.mjs"
   },
   "dependencies": {
