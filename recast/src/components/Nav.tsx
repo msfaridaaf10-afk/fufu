@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Menu, Volume2, VolumeX, X } from 'lucide-react';
+import { ChevronDown, Menu, Volume2, VolumeX, X, Presentation } from 'lucide-react';
 import { Logo } from './Logo';
 import { Button } from './ui';
 import { useWorld } from './World';
@@ -100,6 +100,7 @@ export function Nav() {
               <button onClick={toggleSound} className="grid size-11 place-items-center rounded-full hover:bg-current/[.08]" aria-pressed={sound} aria-label={sound ? 'Turn ambient sound off' : 'Turn ambient sound on'} title="Ambient sound">
                 {sound ? <Volume2 size={18} strokeWidth={1.5} /> : <VolumeX size={18} strokeWidth={1.5} />}
               </button>
+              <Link to="/pitch" className="inline-flex h-11 items-center gap-2 rounded-full border border-current/25 px-4 text-[15px] font-medium hover:border-molten hover:text-molten" aria-label="Watch the 3-minute pitch"><Presentation size={17} strokeWidth={1.75} aria-hidden /><span>Pitch</span></Link>
               <Button to="/families#book" size="sm" className="hidden sm:inline-flex">Book a free pot test</Button>
               <button className="lg:hidden grid size-11 place-items-center rounded-full hover:bg-current/[.08]" onClick={() => setMobile(true)} aria-label="Open menu" aria-expanded={mobile} aria-controls="mobile-menu">
                 <Menu size={22} strokeWidth={1.5} />
@@ -148,7 +149,7 @@ export function Nav() {
               <button className="grid size-11 place-items-center rounded-full border border-steel" onClick={() => setMobile(false)} aria-label="Close menu" autoFocus><X size={22} strokeWidth={1.5} /></button>
             </div>
             <ul className="wrap mt-6 flex flex-col gap-1">
-              {[{ to: '/', label: 'Home' }, ...LINKS.filter(l => l.to !== '#serve'), ...SERVE.map(s => ({ to: s.to, label: s.label })), { to: '/verify', label: 'Verify a pot' }, { to: '/about', label: 'About' }, { to: '/contact', label: 'Contact' }].map((l, i) => (
+              {[{ to: '/', label: 'Home' }, ...LINKS.filter(l => l.to !== '#serve'), ...SERVE.map(s => ({ to: s.to, label: s.label })), { to: '/verify', label: 'Verify a pot' }, { to: '/about', label: 'About' }, { to: '/contact', label: 'Contact' }, { to: '/pitch', label: 'The 3-minute pitch' }].map((l, i) => (
                 <li key={l.to} className="line-mask">
                   <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: 0.15 + i * 0.035, duration: 0.7, ease: EASE }}>
                     <NavLink to={l.to} end className={({ isActive }) => `display block py-1.5 text-[clamp(2rem,9vw,3.2rem)] ${isActive ? 'text-molten' : ''}`}>{l.label}</NavLink>
