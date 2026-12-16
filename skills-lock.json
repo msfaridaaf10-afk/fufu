@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "ux-designer": {
+      "commit": "342ccb82d01fed36905f8083e97d1f690188acdc",
+      "computedHash": "745b34d4e53e020a32ea12e20dfbe382481763fdaf4c528601a0f9ccba2a0001",
+      "skillPath": "SKILL.md",
+      "source": "szilu/ux-designer-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
