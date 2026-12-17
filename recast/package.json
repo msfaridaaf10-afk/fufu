@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "build:artifact": "tsc -b && VITE_ARTIFACT=1 vite build --base ./ --outDir dist-artifact",
-    "gen:map": "node scripts/gen-dotmap.mjs"
+    "gen:map": "node scripts/gen-dotmap.mjs",
+    "build:single": "tsc -b && SINGLE=1 VITE_ARTIFACT=1 vite build --base ./ --outDir dist-single && node scripts/inline-favicon.mjs dist-single"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
@@ -36,6 +37,7 @@
     "topojson-client": "^3.1.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
     "world-atlas": "^2.0.2"
   }
 }

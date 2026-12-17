@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, MemoryRouter, useLocation } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import '@fontsource/anton/400.css';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
@@ -19,6 +19,13 @@ function HashSync() {
     const want = ROUTES.includes(name) ? `#${name}` : '';
     try { if (location.hash !== want && (ROUTES.includes(location.hash.slice(1)) || want)) history.replaceState(null, '', want || location.pathname + location.search); } catch { /* sandboxed */ }
   }, [loc.pathname]);
+  // a #name typed into the address bar (no reload) opens that page too
+  const nav = useNavigate();
+  useEffect(() => {
+    const onHash = () => { const n = location.hash.slice(1); if (ROUTES.includes(n) || n === '') nav(n ? `/${n}` : '/'); };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, [nav]);
   return null;
 }
 
